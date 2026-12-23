@@ -776,28 +776,7 @@ document.addEventListener('click',function(event){
   </div>
   <div class="text-[11px] text-white/75 bg-black/45 px-3 py-0.5 rounded-full">Drag / WASD to aim • Z to zoom • Space / Fire to shoot</div>
 </div>
-  <script>
-(function () {
-  function show(msg) {
-    var d = document.getElementById('dbg-err');
-    if (!d) {
-      d = document.createElement('div');
-      d.id = 'dbg-err';
-      d.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#b91c1c;color:#fff;padding:10px;font:12px/1.35 monospace;white-space:pre-wrap;max-height:50vh;overflow:auto;';
-      (document.body || document.documentElement).appendChild(d);
-    }
-    d.textContent += msg + '\n---\n';
-  }
-  window.addEventListener('error', function (e) {
-    var src = e.target && (e.target.src || e.target.href);
-    show((e.message || (src ? 'Load fail: ' + src : 'Unknown script error')) + '\n' + (e.filename || '') + ':' + (e.lineno || ''));
-  }, true);
-  window.addEventListener('unhandledrejection', function (e) {
-    var r = e.reason;
-    show('Promise: ' + (r && (r.stack || r.message || r)));
-  });
-})();
-</script>
+  
 <script type="module">
   import { CONFIG } from './src/config.js';
   import { AUDIO } from './src/audio.js';
