@@ -776,10 +776,14 @@ document.addEventListener('click',function(event){
   </div>
   <div class="text-[11px] text-white/75 bg-black/45 px-3 py-0.5 rounded-full">Drag / WASD to aim • Z to zoom • Space / Fire to shoot</div>
 </div>
-<script>
+  
+<script type="module">
+  import { CONFIG } from './src/config.js';
+  import { AUDIO } from './src/audio.js';
+  import { TEXTURES } from './src/textures.js';
 (() => {
   'use strict';
-
+if (false) {
   /* =========================================================================
    * 1. MODULAR CONFIGURATION (Easy to expand ships, planets, vehicles, fish)
    * ========================================================================= */
@@ -1217,7 +1221,7 @@ document.addEventListener('click',function(event){
       return new THREE.CanvasTexture(c);
     }
   };
-
+}
   /* =========================================================================
    * 4. DETERMINISTIC NOISE, RIVER SPLINE & TERRAIN HEIGHTMAP
    *    River spans z = 0 (Lower Lake Mouth) to z = -10,800m (Great Spillway!)
