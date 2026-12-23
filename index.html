@@ -782,6 +782,7 @@ document.addEventListener('click',function(event){
   import { AUDIO } from './src/audio.js';
   import { TEXTURES } from './src/textures.js';
   import { hash2, _gradDot, valueNoise, fbm, ridgedMF, domainWarp, RIVER, EROSION_MAP } from './src/noise.js';
+  import { STATE } from './src/state.js';
 (() => {
   'use strict';
 if (false) {
@@ -2039,6 +2040,7 @@ if (false) {
   /* =========================================================================
    * 5. GLOBAL STATE & PERSISTENCE (Safe localStorage + Export/Import)
    * ========================================================================= */
+  if (false) {
   const STATE = {
     mode: 'HANGAR', // HANGAR | SPACE | DROP | PLANET
     shipIdx: 0,
@@ -2080,6 +2082,7 @@ if (false) {
       try { localStorage.removeItem(this.saveKey); } catch (e) {}
     }
   };
+  }
   STATE.load();
 
   /* =========================================================================
