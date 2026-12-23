@@ -781,6 +781,7 @@ document.addEventListener('click',function(event){
   import { CONFIG } from './src/config.js';
   import { AUDIO } from './src/audio.js';
   import { TEXTURES } from './src/textures.js';
+  import { hash2, _gradDot, valueNoise, fbm, ridgedMF, domainWarp, RIVER, EROSION_MAP } from './src/noise.js';
 (() => {
   'use strict';
 if (false) {
@@ -1227,7 +1228,8 @@ if (false) {
    *    River spans z = 0 (Lower Lake Mouth) to z = -10,800m (Great Spillway!)
    *    At ~16 m/s jet boat speed, traveling the whole river takes ~11.2 min.
    * ========================================================================= */
-  function hash2(x, z) {
+  if (false) {
+   function hash2(x, z) {
     const s = Math.sin(x * 127.1 + z * 311.7) * 43758.5453123;
     return s - Math.floor(s);
   }
@@ -1635,7 +1637,7 @@ if (false) {
       sampleTalus(x, z) { ensureBuilt(); return sampleBilinear(talus, x, z); }
     };
   })();
-
+}
   /* -------------------------------------------------------------------------
    * Exact Water-Proximity / Riverbed Mask (computeWaterMask -> 0.0 .. 1.0)
    * Returns 1.0 inside and within 2.0m of ANY water body regardless of
